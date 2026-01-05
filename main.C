@@ -18,7 +18,7 @@ char referencestring[size];
 
 void userdetails(){
     int i=0;
-    while(i<3){
+    for(i;i<3;i++){
     char  nm[size],resp[size];
     printf("ENTER YOUR NAME ! : ");
     fgets(nm,size,stdin);
@@ -26,12 +26,12 @@ void userdetails(){
     fgets(resp,size,stdin);
     if(strlen(nm)==1|| strlen(resp)==1){
         msg();
-        break ;
+        continue ;
     }else{
         strcpy(done[i].name,nm);
         strcpy(done[i].response,resp);
     }
-        i++;
+        
     }
     
 }
@@ -52,26 +52,27 @@ int main(){
     printf("\t\t\t---START STUDENT RESPONSES----\n\n\n");
     userdetails();
     printf("========================================================\n");
-    printf("\t\t\t\tEVALUATION SUMMARY");
+    printf("\t\t\t\tEVALUATION SUMMARY\n");
     printf("========================================================\n");
-    printf("Student Name\t\t\tSCORE/25\t\t\tERRORS AT INDICES");
+    printf("Student Name\t\t\tSCORE/25\t\t\tERRORS AT INDICES\nks");
     printf("--------------------------------------------------------\n");
     char* arr[3][1]={
         {done[0].response},
         {done[1].response},
         {done[2].response},
     };
-    
-    int i=0,j=0;
-    while(i<3){
+   int j=0,i;
+    for( i=0;i<3;i++) {
         printf("name : %s ",done[i].name);
         char* check=arr[i][0];
         int score=0;
-        for(int j=0;j<size;j++){
-        if(*(check + j)=='\0' || referencestring[j]=='\0')break;
+        ////for allignment
+        printf("\t\t\t\t\t\t\t\t");
+        for(int j=0;j<strlen(referencestring);j++){
+        if(*(check + j)==1 || referencestring[j]==1)continue;
         if(*(check + j)!=referencestring[j]){
-            printf("%d \t\t",j);
-        }else{
+            printf(" %d  ",j);
+        }else if(*(check + j)==referencestring[j]){
             score++;
         }
         
@@ -79,9 +80,10 @@ int main(){
       
             
         }
+        done[i].score=score;
         printf("\n");
-        printf("SCORE IS : %d\n",score);
-        i++;
+        printf("\t\t\t\tSCORE IS : %d\n",done[i].score);
+       
     }
 printf("========================================================");
     
